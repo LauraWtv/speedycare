@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardMedia } from "@mui/material";
 import "./CustomCardPhoto.css";
 import team1 from "../../assets/team1_1.jpeg";
@@ -8,7 +9,7 @@ function CustomCardPhoto() {
       <CardMedia
         component="img"
         image={team1}
-        alt="Foto verantwoordelijke"
+        alt="Verantwoordelijke van SpeedyCare"
       />
 
       <CardContent className="team-card-content">
