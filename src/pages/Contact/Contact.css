@@ -1,40 +1,189 @@
-.content {
+
+.contact-page {
+    width: 90%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem 2rem;
+    box-sizing: border-box;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* Linkerkolom */
+
+.contact-info {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    width: 100%;
-    padding: 0 1rem 2rem 1rem;
-    text-align: left;
 }
 
-.content h1 {
-    margin: 0 0 1rem 0;
+.contact-card {
+    background-color: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 16px;
+    padding: 1.5rem;
 }
 
-.contact-item {
+.contact-card h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1.25rem;
+    color: #2D2D2D;
+}
+
+.contact-card a {
+    color: #555;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact-card a:hover {
+    color: #0203cf;
+}
+
+/* Rechterkolom */
+
+.contact-form-card {
+    background-color: white;
+    border: 1px solid #E0E0E0;
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.contact-form-card h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.5rem;
+    color: #2D2D2D;
+}
+
+.contact-form {
     display: flex;
     flex-direction: column;
-    margin-bottom: 1rem;
+    gap: 1.1rem;
 }
 
-.contact-item h4 {
-    margin: 0 0 0.5rem 0;
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
-/* Tablet */
-@media (min-width: 768px) {
-    .content {
-        width: 80%;
-        margin: 0 auto;
-        text-align: left;
+.form-group label {
+    font-size: 0.95rem;
+    color: #2D2D2D;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #E0E0E0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    background-color: white;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0203cf;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-submit {
+    align-self: flex-start;
+    padding: 0.8rem 1.6rem;
+    border: none;
+    border-radius: 30px;
+    background-color: #0203cf;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact-submit:hover {
+    background-color: #01019e;
+}
+
+
+.map-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.map-card p {
+    margin: 0;
+    color: #555;
+}
+
+/* Kaart binnen de contact-card */
+.map-card .map-container {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+
+/* Succesmelding */
+.form-success {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    background-color: #e6f7ed;
+    color: #198754;
+    font-size: 0.9rem;
+}
+
+.form-success span {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Foutmelding */
+.form-error {
+    color: #dc3545;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Verzendknop tijdens verzenden */
+.contact-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Tablet en mobiel */
+
+@media (max-width: 767px) {
+    .contact-page {
+        width: 100%;
+        margin: 1rem auto;
     }
-}
 
-/* Desktop */
-@media (min-width: 1025px) {
-    .content {
-        width: 60%;
-        margin: 0 auto;
-        text-align: center;
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-card {
+        padding: 1.5rem;
     }
 }
