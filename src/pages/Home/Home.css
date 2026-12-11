@@ -1,44 +1,158 @@
-.home-content {
+
+.home-page {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2.5rem 0;
     display: flex;
-    /* flex-direction: column; */
+    flex-direction: column;
+    gap: 4rem;
+    box-sizing: border-box;
+}
+
+/* Grote introductiecard */
+.home-intro-card {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 3rem;
     width: 100%;
-    gap: 8rem;
-    padding: 0 1rem 2rem 1rem;
-    text-align: left;
-    padding: 2rem;
-}
-
-.home-content h1 {
-    margin-bottom: 0.5rem;
-}
-
-.home-content p {
-    line-height: 1.6;
-    margin: 0;
-}
-
-.home-image {
-    width: clamp(8rem, 28vw, 20rem);
-    height: auto;
-    flex-shrink: 0;
+    padding: 3rem;
+    border: 1px solid #E0E0E0;
     border-radius: 1rem;
+    background: white;
+    box-sizing: border-box;
 }
 
+.home-card-content {
+    min-width: 0;
+}
+
+.home-card-content h1 {
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    line-height: 1.25;
+    margin: 0 0 1.5rem;
+}
+
+.home-card-content h2 {
+    margin: 0 0 1rem;
+}
+
+.home-card-content p {
+    line-height: 1.7;
+    margin: 0 0 1rem;
+}
+
+.home-card-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Afbeeldingen */
+.home-card-image {
+    width: 100%;
+}
+
+.home-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+}
+
+/* Weetjes */
+.home-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.home-section-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* Kleine weetjescards */
+.home-card {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid #E0E0E0;
+    border-radius: 1rem;
+    background: white;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.home-card.reverse {
+    flex-direction: column-reverse;
+}
+
+.home-card .home-card-image img {
+    height: 200px;
+    min-height: 200px;
+    max-height: 200px;
+}
+
+.home-card .home-card-content h2 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.home-card .home-card-content p {
+    font-size: 0.95rem;
+}
 
 /* Tablet */
-/* @media (min-width: 768px) {
-    .home-content {
-        width: 80%;
-        margin: 0 auto;
-        text-align: left;
+@media (max-width: 1024px) {
+    .home-page {
+        width: 90%;
+        gap: 3rem;
     }
-} */
 
-/* Desktop */
-/* @media (min-width: 1025px) {
-    .home-content {
-        width: 60%;
-        margin: 0 auto;
-        text-align: center;
+    .home-intro-card {
+        gap: 2rem;
+        padding: 2rem;
     }
-} */
+
+    .home-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .home-page {
+        width: 94%;
+        padding: 1.5rem 0;
+        gap: 2.5rem;
+    }
+
+    .home-intro-card {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .home-intro-card .home-card-image img {
+        min-height: 200px;
+        max-height: 250px;
+    }
+
+    .home-facts {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .home-section-title {
+        font-size: 1.75rem;
+    }
+
+    .home-card {
+        padding: 1.25rem;
+    }
+}
